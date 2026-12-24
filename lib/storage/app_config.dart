@@ -30,6 +30,8 @@ class AppConfig {
   bool showPerformanceStats = false;
   bool _autoSyncOnlineResources = false;
   bool _allowCloudBackup = false;
+  // Off by default (also for installs that never saved it): the blur causes eye strain for some users.
+  bool _motionBlurEnabled = false;
   
   // Future remote config overrides could go here
   int usualModelSize = 3854827928;
@@ -39,6 +41,16 @@ class AppConfig {
   bool get autoSyncOnlineResources => _autoSyncOnlineResources;
 
   bool get allowCloudBackup => _allowCloudBackup;
+
+  bool get motionBlurEnabled => _motionBlurEnabled;
+
+  Future<void> setMotionBlurEnabled(bool value) async {
+    _motionBlurEnabled = value;
+    if (Hive.isBoxOpen('paios_storage')) {
+      await Hive.box('paios_storage').put("motionBlurEnabled", value);
+    }
+    notifyEngine();
+  }
 
   Future<void> setAutoSyncOnlineResources(bool value) async {
     _autoSyncOnlineResources = value;
@@ -218,6 +230,8 @@ class AppConfig {
             true;
     _allowCloudBackup =
         (box?.get("allowCloudBackup", defaultValue: false) ?? false) == true;
+    _motionBlurEnabled =
+        (box?.get("motionBlurEnabled", defaultValue: false) ?? false) == true;
 
     final bool userUpdated =
         box?.get("settings_user_updated", defaultValue: false) == true;

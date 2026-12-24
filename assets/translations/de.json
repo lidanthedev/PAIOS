@@ -667,6 +667,8 @@
     "settings_sync_failed": "Synchronisierung fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.",
     "settings_cloud_backup": "Cloud-Backup",
     "settings_cloud_backup_desc": "Einstellungen für Android-Cloud-Backup und lokale Datenportabilität verwalten.",
+    "settings_motion_blur": "Bewegungsunschärfe",
+    "settings_motion_blur_desc": "Inhalte beim schnellen Scrollen weichzeichnen. Bleibt aus, wenn Systemanimationen deaktiviert sind.",
     "mcp_oauth_saved": "OAuth-Anmeldedaten gespeichert",
     "mcp_oauth_expired_reauth": "OAuth-Token abgelaufen. Bitte erneut authentifizieren.",
     "mcp_oauth_unsaved_banner": "Du hast ungespeicherte OAuth-Änderungen",

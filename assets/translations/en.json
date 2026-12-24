@@ -667,6 +667,8 @@
     "settings_sync_failed": "Sync failed. Check your connection and try again.",
     "settings_cloud_backup": "Cloud Backup",
     "settings_cloud_backup_desc": "Manage Android cloud backup and local data portability preferences.",
+    "settings_motion_blur": "Motion blur",
+    "settings_motion_blur_desc": "Blur content while scrolling fast. Stays off when system animations are removed.",
     "mcp_oauth_saved": "OAuth credentials saved",
     "mcp_oauth_expired_reauth": "OAuth token expired. Please re-authenticate.",
     "mcp_oauth_unsaved_banner": "You have unsaved OAuth changes",

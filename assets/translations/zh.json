@@ -667,6 +667,8 @@
     "settings_sync_failed": "同步失敗。請檢查您的網路連線後重試。",
     "settings_cloud_backup": "雲端備份",
     "settings_cloud_backup_desc": "管理 Android 雲端備份與本機資料可攜性偏好設定。",
+    "settings_motion_blur": "動態模糊",
+    "settings_motion_blur_desc": "快速捲動時模糊內容。系統移除動畫時保持關閉。",
     "mcp_oauth_saved": "OAuth 憑證已儲存",
     "mcp_oauth_expired_reauth": "OAuth 權杖已過期。請重新驗證。",
     "mcp_oauth_unsaved_banner": "您有未儲存的 OAuth 變更",

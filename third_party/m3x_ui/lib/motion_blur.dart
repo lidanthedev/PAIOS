@@ -3,6 +3,34 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
+/// App-wide switch for every [MotionBlurContainer] below it, including ones
+/// built inside other packages (scaffolds, chat widgets).
+///
+/// Without an ancestor [MotionBlurSettings], blur stays enabled (legacy
+/// behaviour). Blur is also suppressed whenever the platform asks to remove
+/// animations ([MediaQueryData.disableAnimations]).
+class MotionBlurSettings extends InheritedWidget {
+  final bool enabled;
+
+  const MotionBlurSettings({
+    super.key,
+    required this.enabled,
+    required super.child,
+  });
+
+  /// Whether [MotionBlurContainer]s under [context] may blur.
+  static bool enabledOf(BuildContext context) {
+    final settings =
+        context.dependOnInheritedWidgetOfExactType<MotionBlurSettings>();
+    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    return (settings?.enabled ?? true) && !reduceMotion;
+  }
+
+  @override
+  bool updateShouldNotify(MotionBlurSettings oldWidget) =>
+      enabled != oldWidget.enabled;
+}
+
 /// Plug-and-play velocity-based directional motion blur container (Sameera Essentials style).
 ///
 /// Features:
@@ -58,6 +86,7 @@ class _MotionBlurContainerState extends State<MotionBlurContainer>
   double _targetBlur = 0.0;
   double _velocityDirection =
       1.0; // 1.0 = scrolling forward/down, -1.0 = scrolling back/up
+  bool _active = false;
 
   @override
   void initState() {
@@ -68,12 +97,27 @@ class _MotionBlurContainerState extends State<MotionBlurContainer>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _refreshActive();
     _attachToAncestorScrollPosition();
+  }
+
+  void _refreshActive() {
+    final active = widget.enabled && MotionBlurSettings.enabledOf(context);
+    if (active == _active) return;
+    _active = active;
+    if (!active) {
+      _lastTimestamp = null;
+      _targetBlur = 0.0;
+      _currentBlur = 0.0;
+      if (_decayTicker.isActive) _decayTicker.stop();
+      _sigmaNotifier.value = 0.0;
+    }
   }
 
   @override
   void didUpdateWidget(covariant MotionBlurContainer oldWidget) {
     super.didUpdateWidget(oldWidget);
+    _refreshActive();
     if (oldWidget.listenToAncestor != widget.listenToAncestor) {
       _attachToAncestorScrollPosition();
     }
@@ -93,7 +137,7 @@ class _MotionBlurContainerState extends State<MotionBlurContainer>
   }
 
   void _onScrollPositionChanged() {
-    if (!widget.enabled || _scrollPosition == null) return;
+    if (!_active || _scrollPosition == null) return;
     // Strictly ignore scroll events from opposite axis (e.g. horizontal tab swipes)
     if (_scrollPosition!.axis != widget.direction) return;
 
@@ -165,7 +209,7 @@ class _MotionBlurContainerState extends State<MotionBlurContainer>
   }
 
   bool _onScrollNotification(ScrollNotification notification) {
-    if (!widget.enabled) return false;
+    if (!_active) return false;
     // Ignore bubbling scroll events from deeper nested scrollables.
     if (notification.depth != 0) return false;
 
@@ -197,16 +241,13 @@ class _MotionBlurContainerState extends State<MotionBlurContainer>
 
   @override
   Widget build(BuildContext context) {
-    if (!widget.enabled) {
-      return widget.child;
-    }
-
+    // Same tree whether active or not, so toggling never remounts the child.
     return NotificationListener<ScrollNotification>(
       onNotification: _onScrollNotification,
       child: ValueListenableBuilder<double>(
         valueListenable: _sigmaNotifier,
         builder: (context, sigma, child) {
-          final bool isBlurring = sigma >= 0.15;
+          final bool isBlurring = _active && sigma >= 0.15;
           final double sigmaX =
               widget.direction == Axis.horizontal ? sigma : 0.0;
           final double sigmaY = widget.direction == Axis.vertical ? sigma : 0.0;

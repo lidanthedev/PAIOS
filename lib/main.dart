@@ -12,6 +12,7 @@ import 'package:geminilocal/pages/settings/ambient_server_dashboard.dart';
 import 'package:geminilocal/pages/support/elements.dart';
 import 'package:geminilocal/services/runtime_policy.dart';
 import 'package:m3x_geofence/m3x_geofence.dart';
+import 'package:m3x_ui/m3x_ui.dart' show MotionBlurSettings;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'engine.dart';
@@ -41,6 +42,19 @@ Future<void> main() async {
     create: (context) => AIEngine(),
     child: MyApp(firebaseInitFuture: firebaseInitFuture),
   ));
+}
+
+/// Applies the persisted "Motion blur" setting app-wide, including the
+/// MotionBlurContainers built inside m3x_ui and m3x_chat.
+class MotionBlurScope extends StatelessWidget {
+  final Widget child;
+  const MotionBlurScope({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = context.select<AIEngine, bool>((e) => e.motionBlurEnabled);
+    return MotionBlurSettings(enabled: enabled, child: child);
+  }
 }
 
 class MyApp extends StatefulWidget {
@@ -262,7 +276,7 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 engine.recordPhoneUserInteraction();
               }
             },
-            child: child ?? const SizedBox.shrink(),
+            child: MotionBlurScope(child: child ?? const SizedBox.shrink()),
           );
         },
         initialRoute: 'ChatsPage',

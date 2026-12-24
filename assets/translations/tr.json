@@ -667,6 +667,8 @@
     "settings_sync_failed": "Eşitleme başarısız. Bağlantınızı kontrol edip tekrar deneyin.",
     "settings_cloud_backup": "Bulut Yedekleme",
     "settings_cloud_backup_desc": "Android bulut yedekleme ve yerel veri taşınabilirliği tercihlerini yönetin.",
+    "settings_motion_blur": "Hareket bulanıklığı",
+    "settings_motion_blur_desc": "Hızlı kaydırırken içeriği bulanıklaştırır. Sistem animasyonları kapalıyken devre dışı kalır.",
     "mcp_oauth_saved": "OAuth kimlik bilgileri kaydedildi",
     "mcp_oauth_expired_reauth": "OAuth belirtecinin süresi doldu. Lütfen yeniden kimlik doğrulaması yapın.",
     "mcp_oauth_unsaved_banner": "Kaydedilmemiş OAuth değişiklikleriniz var",

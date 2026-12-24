@@ -1,3 +1,9 @@
+## 0.1.6+paios.1 (vendored in PAIOS)
+
+- Added `MotionBlurSettings` inherited switch so an app can turn every `MotionBlurContainer` on or off at runtime, including containers built inside other packages.
+- `MotionBlurContainer` honours `MediaQueryData.disableAnimations` (system "Remove animations").
+- Toggling blur no longer remounts the child subtree.
+
 # Changelog
 
 ## 0.1.6

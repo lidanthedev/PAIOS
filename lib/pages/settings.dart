@@ -404,6 +404,19 @@ class SettingsPageState extends State<SettingsPage> {
                       },
                       value: engine.autoArchiveAssistantChats,
                     ),
+                    CardContents.turn(
+                      title: engine.dict.value("settings_motion_blur"),
+                      subtitle: engine.dict.value("settings_motion_blur_desc"),
+                      action: () async {
+                        await engine.setMotionBlurEnabled(
+                          !engine.motionBlurEnabled,
+                        );
+                      },
+                      switcher: (value) async {
+                        await engine.setMotionBlurEnabled(value);
+                      },
+                      value: engine.motionBlurEnabled,
+                    ),
                     if (_isAndroid && !_isDefaultAssistant)
                       CardContents.tapIcon(
                         title: engine.dict.value("set_as_default_assistant"),

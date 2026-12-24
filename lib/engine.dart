@@ -1052,6 +1052,12 @@ class AIEngine extends md.ChangeNotifier implements PaiosChatController {
     notifyListeners();
   }
 
+  bool get motionBlurEnabled => config.motionBlurEnabled;
+  Future<void> setMotionBlurEnabled(bool v) async {
+    await config.setMotionBlurEnabled(v);
+    notifyListeners();
+  }
+
   Future<bool> syncOnlineResourcesNow() async {
     final bool configSynced = await config.fetchRemoteConfigNow();
     final String rawBase = config.rawGithubUrl('');
