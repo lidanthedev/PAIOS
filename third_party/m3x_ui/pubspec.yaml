@@ -1,0 +1,24 @@
+name: m3x_ui
+description: Material 3 eXtended (m3x) pure-Flutter UI elements, adaptive scaffolds, pickers, onboarding, and telemetry cards built on Material 3.
+version: 0.1.6
+homepage: https://puzzak.page
+repository: https://github.com/Puzzaks/m3x/tree/main/packages/m3x_ui
+issue_tracker: https://github.com/Puzzaks/m3x/issues
+topics:
+  - material-design
+  - ui
+  - widgets
+  - material3
+  - adaptive-layout
+
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
